@@ -1,0 +1,32 @@
+{
+  "info": {
+    "name": "Student Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }],
+  "item": [
+    { "name": "Health check", "request": { "method": "GET", "url": "{{baseUrl}}/api/health" } },
+    {
+      "name": "Register student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Rahul Sharma\",\n  \"roll_no\": \"CS101\",\n  \"email\": \"rahul@example.com\",\n  \"phone\": \"9876543210\",\n  \"course\": \"B.Tech CSE\"\n}" },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    { "name": "Get all students", "request": { "method": "GET", "url": "{{baseUrl}}/api/students" } },
+    { "name": "Search students", "request": { "method": "GET", "url": "{{baseUrl}}/api/students?search=rahul" } },
+    { "name": "Get student by id", "request": { "method": "GET", "url": "{{baseUrl}}/api/students/1" } },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Rahul Sharma\",\n  \"roll_no\": \"CS101\",\n  \"email\": \"rahul.new@example.com\",\n  \"phone\": \"9876543210\",\n  \"course\": \"MCA\"\n}" },
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    },
+    { "name": "Delete student", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/1" } }
+  ]
+}
